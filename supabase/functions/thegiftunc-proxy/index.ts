@@ -2,6 +2,18 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const BASE = "https://thegiftunc.com/api";
+
+function isAllowedEsimService(row:any):boolean {
+  const name=String(row?.name??"");
+  const category=String(row?.category_name??"");
+  const raw=typeof row?.raw_data==="string"?row.raw_data:JSON.stringify(row?.raw_data??{});
+  const text=(name+" "+category+" "+raw).toLowerCase();
+  if (/\bphysical[\s-]*sim\b/.test(text)) return false;
+  const esimCategory=/\be[\s-]?sim\b/i.test(category);
+  const esimName=/\be[\s-]?sim\b/i.test(name);
+  const carrier=/\b(at\s*&\s*t|att|t[\s-]?mobile|tmobile|lyca(?:mobile)?|verizon|red\s*pocket|freedom\s*mobile|mint\s*mobile|us\s*mobile|visible|cricket|boost\s*mobile|h2o\s*wireless|ultra\s*mobile|google\s*fi|nyc)\b/i.test(name);
+  return esimName || (esimCategory && carrier);
+}
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, apikey, content-type, x-client-info", "Access-Control-Allow-Methods": "GET, POST, OPTIONS" };
 const reply = (body: unknown, status=200, headers: Record<string,string>={}) => new Response(JSON.stringify(body), {status,headers:{...cors,"Content-Type":"application/json",...headers}});
 
@@ -195,8 +207,18 @@ Deno.serve(async (req) => {
        const id=x.id??x.serviceId??x.service_id;
        const categoryId=x.categoryId??x.category_id??x.category?.id??"";
        return {service_id:String(id),category_id:String(categoryId),category_name:String(x.category?.name??x.categoryName??x.category_name??categoryMap.get(String(categoryId))??"Other"),name:String(x.name??x.title??x.serviceName??("Service "+id)),base_price:Math.max(0,Number(x.basePrice??x.base_price??x.price??x.amount??0)||0),service_fields:Array.isArray(x.fields)?x.fields:Array.isArray(x.requiredFields)?x.requiredFields:Array.isArray(x.serviceFields)?x.serviceFields:Array.isArray(x.formFields)?x.formFields:[],raw_data:x};
-     });
+     }).filter(isAllowedEsimService);
      if(!rows.length)return reply({error:"The provider returned services, but none had a usable service ID.",providerServices:services.length,providerPreview:lt.slice(0,700)},502);
+     const existing=await admin.from("thegiftunc_services").select("service_id,name,category_name,raw_data");
+     if(existing.error)return reply({error:"Could not verify the existing service catalogue."},500);
+     const keepIds=new Set(rows.map((row:any)=>row.service_id));
+     for(const old of (existing.data||[])) {
+       if(!keepIds.has(String(old.service_id)) && isAllowedEsimService(old)) continue;
+       if(!isAllowedEsimService(old)) {
+         const disabled=await admin.from("thegiftunc_services").update({enabled:false,updated_at:new Date().toISOString()}).eq("service_id",old.service_id);
+         if(disabled.error)console.error("Could not disable non-eSIM service",old.service_id,disabled.error.message);
+       }
+     }
      let saved=0,failed=0;
      for(const row of rows){
        const {error}=await admin.from("thegiftunc_services").upsert({...row,updated_at:new Date().toISOString()},{onConflict:"service_id"});
@@ -206,8 +228,9 @@ Deno.serve(async (req) => {
      if(!saved)return reply({error:"The services were received but none could be saved to the local catalogue.",providerServices:services.length,saveFailures:failed},500);
      return reply({success:true,categories:categoryRows.length,providerServices:services.length,services:saved,saveFailures:failed});
    }
-   if(input.action==="serviceAdminList") { const q=await admin.from("thegiftunc_services").select("service_id,category_id,category_name,name,base_price,pricing_mode,fixed_price,markup_percent,enabled,service_fields,updated_at").order("category_name").order("name"); if(q.error)return reply({error:"Could not load services."},500); return reply({success:true,services:q.data||[]}); }
+   if(input.action==="serviceAdminList") { const q=await admin.from("thegiftunc_services").select("service_id,category_id,category_name,name,base_price,pricing_mode,fixed_price,markup_percent,enabled,service_fields,raw_data,updated_at").order("category_name").order("name"); if(q.error)return reply({error:"Could not load services."},500); return reply({success:true,services:(q.data||[]).filter(isAllowedEsimService)}); }
    const b=input.body||{}, id=String(b.serviceId||""); if(!id)return reply({error:"Service ID is required."},400);
+   const current=await admin.from("thegiftunc_services").select("service_id,name,category_name,raw_data").eq("service_id",id).maybeSingle(); if(current.error||!current.data||!isAllowedEsimService(current.data))return reply({error:"Only eSIM-related services can be managed here."},403);
    const patch:any={enabled:!!b.enabled,pricing_mode:b.pricingMode==="fixed"?"fixed":"markup",fixed_price:b.pricingMode==="fixed"?Number(b.fixedPrice):null,markup_percent:Number(b.markupPercent||0),updated_at:new Date().toISOString()};
    if(!Number.isFinite(patch.markup_percent)||patch.markup_percent<0||patch.markup_percent>10000||(patch.pricing_mode==="fixed"&&(!Number.isFinite(patch.fixed_price)||patch.fixed_price<0)))return reply({error:"Enter a valid selling price or markup."},400);
    const changed=await admin.from("thegiftunc_services").update(patch).eq("service_id",id).select("service_id").maybeSingle(); if(changed.error||!changed.data)return reply({error:"Could not save service settings."},500); return reply({success:true});
@@ -279,9 +302,9 @@ Deno.serve(async (req) => {
    return reply({result:voices});
  }
  if(input.action==="serviceList" || input.action==="serviceCategories") {
-   const q=await admin.from("thegiftunc_services").select("service_id,category_id,category_name,name,base_price,pricing_mode,fixed_price,markup_percent,service_fields").eq("enabled",true).order("category_name").order("name");
+   const q=await admin.from("thegiftunc_services").select("service_id,category_id,category_name,name,base_price,pricing_mode,fixed_price,markup_percent,service_fields,raw_data").eq("enabled",true).order("category_name").order("name");
    if(q.error)return reply({error:"Could not load available services."},503);
-   const rows=(q.data||[]).map((x:any)=>({...x,sellingPrice:Math.ceil(x.pricing_mode==="fixed"?Number(x.fixed_price):Number(x.base_price)*(1+Number(x.markup_percent||0)/100))}));
+   const rows=(q.data||[]).filter(isAllowedEsimService).map((x:any)=>({...x,sellingPrice:Math.ceil(x.pricing_mode==="fixed"?Number(x.fixed_price):Number(x.base_price)*(1+Number(x.markup_percent||0)/100))}));
    if(input.action==="serviceCategories") return reply({result:[...new Map(rows.map((x:any)=>[x.category_id||x.category_name,{id:x.category_id||x.category_name,name:x.category_name}])).values()]});
    return reply({result:rows.map((x:any)=>({service_id:x.service_id,category_id:x.category_id,category_name:x.category_name,name:x.name,sellingPrice:x.sellingPrice,service_fields:x.service_fields}))});
  }
@@ -295,7 +318,7 @@ Deno.serve(async (req) => {
    if(!serviceId) return reply({error:"Choose a valid service."},400);
    const found=await admin.from("thegiftunc_services").select("*").eq("service_id",serviceId).eq("enabled",true).maybeSingle();
    if(found.error||!found.data) return reply({error:"This service is unavailable. Please refresh the services list."},404);
-   const service=found.data, base=Number(service.base_price||0), quantity=Math.max(1,Math.min(1000,Number(input.body?.quantity||1)));
+   const service=found.data; if(!isAllowedEsimService(service))return reply({error:"Only eSIM-related services are available here."},404); const base=Number(service.base_price||0), quantity=Math.max(1,Math.min(1000,Number(input.body?.quantity||1)));
    const unit=service.pricing_mode==="fixed"?Number(service.fixed_price):Math.ceil(base*(1+Number(service.markup_percent||0)/100));
    const total=Math.ceil(unit*quantity);
    if(!Number.isFinite(base)||base<0||!Number.isFinite(total)||total<=0) return reply({error:"This service price is not configured correctly. Please contact support."},503);
