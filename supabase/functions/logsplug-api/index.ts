@@ -22,12 +22,16 @@ function normalize(x:any,cfg:any={}){
  const cat=x?.category??{},sub=x?.subCategory??{};
  const id=logId(x),categoryId=String(cat?._id??cat?.id??x?.logsType??"other"),displayName=String(x?.name??x?.title??x?.logsType??"Service");
  const categoryName=String(cat?.logsType??cat?.name??x?.logsType??"Other");
- const rawProviderPrice=x?.apiUnitPrice??x?.unitPrice??x?.listUnitPrice??0;
- const providerPrice=Number(rawProviderPrice);
+ const apiUnitPrice=Number(x?.apiUnitPrice);
+ const listUnitPrice=Number(x?.listUnitPrice??x?.unitPrice??0);
+ const resellerDiscountAmount=Number(x?.resellerDiscountAmount??0);
+ const providerPrice=Number.isFinite(apiUnitPrice)&&x?.apiUnitPrice!==undefined&&x?.apiUnitPrice!==null?apiUnitPrice:Math.max(0,listUnitPrice-resellerDiscountAmount);
  const markup=Number(cfg?.markup_percent??50);
  const custom=cfg?.custom_price===null||cfg?.custom_price===undefined?null:Number(cfg.custom_price);
  const customerPrice=custom!==null?custom:Math.round(providerPrice*(1+markup/100)*100)/100;
- return {id,name:displayName,title:displayName,description:String(x?.description??""),usage:String(x?.usage??""),logo:String(x?.logo??""),category_id:categoryId,category_name:categoryName,subcategory_name:String(sub?.logsType??sub?.name??x?.logsSubType??""),available_stock:Number(x?.availableStock??0),total_stock:Number(x?.totalStock??0),provider_price:providerPrice,customer_price:customerPrice,markup_percent:markup,custom_price:custom,is_active:cfg?.enabled!==false,is_available:x?.isAvailable!==false&&Number(x?.availableStock??0)>0,raw:x};
+ const rawIndices=x?.availableIndices??x?.available_indices??x?.stockIndices??x?.stock_indices??x?.inventoryIndices??x?.inventory_indices??x?.stockItems??x?.availableItems??[];
+ const availableIndices=Array.isArray(rawIndices)?rawIndices.map((v:any)=>Number(typeof v==="object"?(v?.index??v?.stockIndex??v?.stock_index??v?.position??v?.id):v)).filter((v:number)=>Number.isInteger(v)&&v>=0):[];
+ return {id,name:displayName,title:displayName,description:String(x?.description??""),usage:String(x?.usage??""),logo:String(x?.logo??""),category_id:categoryId,category_name:categoryName,subcategory_name:String(sub?.logsType??sub?.name??x?.logsSubType??""),available_stock:Number(x?.availableStock??0),available_indices:availableIndices,total_stock:Number(x?.totalStock??0),provider_price:providerPrice,api_unit_price:providerPrice,customer_price:customerPrice,markup_percent:markup,custom_price:custom,is_active:cfg?.enabled!==false,is_available:x?.isAvailable!==false&&Number(x?.availableStock??0)>0,raw:x};
 }
 async function catalog(page=1,limit=100,category="",search="",includeDisabled=false){
  const qs=new URLSearchParams({page:String(page),limit:String(Math.min(100,Math.max(1,limit)))});
@@ -67,7 +71,7 @@ async function main(req:Request){
  const action=String(body.action||"");
  if(action==="catalog"){
    const c=await catalog(Number(body.page)||1,Number(body.limit)||100,String(body.category||""),String(body.search||""));
-   return reply({categories:c.categories.map((x:any)=>({id:String(x._id??x.id??x.logsType??""),name:String(x.logsType??x.name??"Category"),logo:x.logo??null})),logs:c.logs.map((x:any)=>({id:x.id,name:x.name,title:x.name,description:x.description,usage:x.usage,logo:x.logo,category_id:x.category_id,category_name:x.category_name,subcategory_name:x.subcategory_name,available_stock:x.available_stock,customer_price:x.customer_price,is_available:x.is_available})),page:c.page,limit:c.limit,pagination:c.providerMeta});
+   return reply({categories:c.categories.map((x:any)=>({id:String(x._id??x.id??x.logsType??""),name:String(x.logsType??x.name??"Category"),logo:x.logo??null})),logs:c.logs.map((x:any)=>({id:x.id,name:x.name,title:x.name,description:x.description,usage:x.usage,logo:x.logo,category_id:x.category_id,category_name:x.category_name,subcategory_name:x.subcategory_name,available_stock:x.available_stock,available_indices:x.available_indices,provider_price:x.provider_price,api_unit_price:x.provider_price,customer_price:x.customer_price,is_available:x.is_available})),page:c.page,limit:c.limit,pagination:c.providerMeta});
  }
  if(action==="admin_catalog"){
    if(!(await isAdmin(user,token)))return fail("Admin access required.",403);
