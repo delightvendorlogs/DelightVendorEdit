@@ -169,6 +169,47 @@
     }
   </style>
 
+
+  <style id="dve-dashboard-final-layout">
+    .main{width:100%;max-width:1220px;margin:0 auto;padding:32px clamp(18px,3vw,38px) 70px}
+    .welcome-row{padding:4px 0 24px;margin:0 0 22px;border-bottom:1px solid rgba(255,255,255,.08)}
+    .welcome-row h1{font:800 clamp(24px,3vw,34px)/1.2 Manrope,sans-serif;letter-spacing:-.8px;margin:8px 0}
+    .welcome-row .welcome-copy{max-width:560px;color:#aaa69d;font-size:13px;line-height:1.65}
+    .welcome-row .date-pill{border:1px solid rgba(231,184,75,.22);background:rgba(231,184,75,.07);color:#e9d39d}
+    .dashboard-wallet-section{margin:0 0 30px}
+    .dashboard-wallet-section .wallet-card{min-height:0;padding:25px 27px;border-radius:21px;background:radial-gradient(circle at 90% 0,rgba(231,184,75,.18),transparent 34%),linear-gradient(120deg,#211b0f,#15130e 58%,#101010);border:1px solid rgba(231,184,75,.35);box-shadow:0 18px 42px #0005}
+    .dashboard-wallet-section .balance-line{margin:20px 0 22px}
+    .quick-access-section{margin:0 0 34px}
+    .section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:0 0 16px}
+    .section-head h2{font:800 19px/1.3 Manrope,sans-serif;letter-spacing:-.3px;margin:0}
+    .section-head p{display:block!important;color:#8e8a81;font-size:11px;line-height:1.5;margin:5px 0 0}
+    .quick-access-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .quick-access-card{min-height:94px;align-items:center;padding:15px;border:1px solid rgba(255,255,255,.09);border-radius:17px;background:linear-gradient(145deg,#191919,#111);box-shadow:0 8px 24px #0002}
+    .quick-access-card:hover{border-color:rgba(231,184,75,.5);transform:translateY(-2px)}
+    .quick-access-icon{width:42px;height:42px;border-radius:13px}
+    .quick-access-copy strong{font-size:12px}
+    .quick-access-copy small{font-size:10px;line-height:1.5}
+    .featured-offers-section{margin:0 0 32px}
+    .dashboard-categories{margin:0 0 34px}
+    .dashboard-categories .section-head{margin-bottom:16px}
+    .dashboard-categories .category-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+    .dashboard-categories .category-card{position:relative;display:grid!important;grid-template-columns:48px minmax(0,1fr) 18px!important;grid-template-rows:auto auto;align-items:center;column-gap:13px;row-gap:5px;min-width:0;min-height:104px!important;height:auto!important;padding:17px!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;background:linear-gradient(145deg,#191919,#111)!important;transition:transform .2s,border-color .2s,background .2s;}
+    .dashboard-categories .category-card:hover{transform:translateY(-3px);border-color:rgba(231,184,75,.5)!important;background:linear-gradient(145deg,#211d13,#111)!important}
+    .dashboard-categories .category-card .category-icon{grid-column:1;grid-row:1/3;width:48px!important;height:48px!important;display:grid;place-items:center;margin:0!important;border-radius:15px;background:rgba(231,184,75,.11)!important;color:#f5d47e;font-size:23px!important}
+    .dashboard-categories .category-card strong{grid-column:2;grid-row:1;margin:0!important;font:800 13px/1.35 Manrope,sans-serif!important;color:#f5f3ed}
+    .dashboard-categories .category-card small{grid-column:2;grid-row:2;display:block!important;margin:0;color:#969188;font-size:10px;line-height:1.5}
+    .dashboard-categories .category-card .category-arrow{grid-column:3;grid-row:1/3;display:block!important;color:#e7b84b;font-size:16px;align-self:center}
+    .dashboard-support-section{margin:0;padding:20px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:#141414}
+    .dashboard-support-section .dashboard-support-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .dashboard-support-section .support-tile{display:flex!important;flex-direction:row;align-items:center;gap:9px;padding:12px!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:12px;background:#101010!important}
+    .dashboard-support-section .support-tile:after{display:none!important}
+    .dashboard-support-section .support-tile-icon{display:grid!important;width:30px;height:30px;flex:0 0 30px}
+    .dashboard-support-section .support-tile small{display:none!important}
+    .dashboard-support-section .support-tile strong{font:700 11px Manrope,sans-serif!important;color:#e9e5db!important}
+    @media(max-width:1050px){.dashboard-categories .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.main{padding:22px 15px 110px}.welcome-row{padding-bottom:18px;margin-bottom:18px}.welcome-row .date-pill{display:none}.dashboard-wallet-section .wallet-card{padding:19px}.quick-access-grid{gap:9px}.quick-access-card{min-height:88px;padding:12px;gap:9px}.quick-access-icon{width:36px;height:36px}.quick-access-copy{width:auto}.quick-access-copy strong{font-size:11px}.quick-access-copy small{font-size:9px}.dashboard-categories .category-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important}.dashboard-categories .category-card{grid-template-columns:34px minmax(0,1fr)!important;grid-template-rows:auto auto!important;column-gap:9px;row-gap:3px;min-height:76px!important;padding:11px!important;border-radius:14px!important}.dashboard-categories .category-card .category-icon{grid-column:1;grid-row:1/3;width:34px!important;height:34px!important;font-size:18px!important}.dashboard-categories .category-card strong{grid-column:2;grid-row:1;font-size:11px!important}.dashboard-categories .category-card small{grid-column:2;grid-row:2;font-size:9px;line-height:1.35}.dashboard-categories .category-card .category-arrow{display:none!important}.dashboard-support-section{padding:15px}.dashboard-support-section .dashboard-support-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.dashboard-support-section .support-tile{padding:10px!important}}
+  </style>
+
 </head><!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1506,8 +1547,8 @@
             <a class="quick-access-card" href="purchases.html">
               <span class="quick-access-icon">▤</span><span class="quick-access-copy"><strong>My Purchases</strong><small>View orders and track progress</small></span><span class="quick-access-arrow">↗</span>
             </a>
-            <a class="quick-access-card quick-access-number" href="virtual-numbers.html">
-              <span class="quick-access-icon">▣</span><span class="quick-access-copy"><strong>Virtual Numbers</strong><small>Buy numbers and receive verification codes</small><em>NEW SERVICE</em></span><span class="quick-access-arrow">↗</span>
+            <a class="quick-access-card" href="transactions.html">
+              <span class="quick-access-icon">↔</span><span class="quick-access-copy"><strong>Transactions</strong><small>Review wallet activity and payments</small></span><span class="quick-access-arrow">↗</span>
             </a>
             <a class="quick-access-card" href="refer-and-earn.html">
               <span class="quick-access-icon">↗</span><span class="quick-access-copy"><strong>Refer &amp; Earn</strong><small>Invite friends and earn rewards</small></span><span class="quick-access-arrow">↗</span>
@@ -1598,7 +1639,7 @@
 
             <a class="category-card" href="gift.html">
               <span class="category-icon">🎁</span>
-              <strong>Gift</strong>
+              <strong>Gifts</strong>
               <small>Send gifts to all countries — flowers, pizza, cream, listings and more.</small>
               <span class="category-arrow">↗</span>
             </a>
