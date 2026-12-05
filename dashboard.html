@@ -21,6 +21,26 @@
   </style>
 
 
+  <style id="dve-dashboard-marketplace-refresh">
+    .quick-access-section{margin-top:2px}
+    .quick-access-card{min-height:104px;align-items:flex-start;border-radius:18px;padding:17px;background:linear-gradient(145deg,#1b1a17,#101010);border-color:rgba(231,184,75,.16)}
+    .quick-access-icon{width:42px;height:42px;border-radius:14px}
+    .quick-access-copy{gap:6px}
+    .quick-access-copy strong{font-size:13px}
+    .quick-access-copy small{font-size:10px;line-height:1.5}
+    .quick-access-number{border-color:rgba(231,184,75,.55);background:linear-gradient(145deg,#282113,#12110e)}
+    .quick-access-number .quick-access-copy em{display:inline-flex;align-self:flex-start;margin-top:2px;padding:4px 7px;border-radius:6px;background:rgba(231,184,75,.14);color:#f2ce78;font-size:9px;font-style:normal;font-weight:800;letter-spacing:.7px}
+    .dashboard-categories{margin-top:30px}
+    .dashboard-categories .section-head h2,.quick-access-section .section-head h2{font-size:19px}
+    .dashboard-support-section{margin-top:28px}
+    @media(max-width:620px){
+      .quick-access-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+      .quick-access-card{min-height:116px;padding:14px;gap:9px}
+      .quick-access-copy{width:calc(100% - 48px)}
+      .quick-access-copy strong{font-size:12px}
+      .quick-access-copy small{font-size:9px}
+    }
+  </style>
   <style id="dve-dashboard-redesign">
     .main{padding-top:30px}
     .welcome-row{align-items:center;margin-bottom:25px}
@@ -1486,8 +1506,8 @@
             <a class="quick-access-card" href="purchases.html">
               <span class="quick-access-icon">▤</span><span class="quick-access-copy"><strong>My Purchases</strong><small>View orders and track progress</small></span><span class="quick-access-arrow">↗</span>
             </a>
-            <a class="quick-access-card" href="sell.html">
-              <span class="quick-access-icon">＋</span><span class="quick-access-copy"><strong>Become a Seller</strong><small>Start selling on the marketplace</small></span><span class="quick-access-arrow">↗</span>
+            <a class="quick-access-card quick-access-number" href="virtual-numbers.html">
+              <span class="quick-access-icon">▣</span><span class="quick-access-copy"><strong>Virtual Numbers</strong><small>Buy numbers and receive verification codes</small><em>NEW SERVICE</em></span><span class="quick-access-arrow">↗</span>
             </a>
             <a class="quick-access-card" href="refer-and-earn.html">
               <span class="quick-access-icon">↗</span><span class="quick-access-copy"><strong>Refer &amp; Earn</strong><small>Invite friends and earn rewards</small></span><span class="quick-access-arrow">↗</span>
@@ -1582,38 +1602,6 @@
               <small>Send gifts to all countries — flowers, pizza, cream, listings and more.</small>
               <span class="category-arrow">↗</span>
             </a>
-          </div>
-        </section>
-
-        <section class="dashboard-sellers" aria-labelledby="sellersTitle">
-          <div class="section-head">
-            <div>
-              <h2 id="sellersTitle">Explore other sellers</h2>
-              <p>Discover listings from approved sellers on the marketplace.</p>
-            </div>
-            <a class="text-link" href="explore-sellers.html">Explore all ↗</a>
-          </div>
-
-          <div class="seller-panel">
-            <div class="seller-toolbar">
-              <div>
-                <strong>Seller Marketplace</strong>
-                <div style="color:var(--muted);font-size:12px;margin-top:5px">
-                  Search approved seller listings and discover products.
-                </div>
-              </div>
-              <label class="searchbox">
-                <input id="sellerSearch" type="search" placeholder="Search seller listings…" aria-label="Search seller listings">
-              </label>
-            </div>
-
-            <div id="sellerResults">
-              <div class="empty-state">
-                <div class="empty-icon">◇</div>
-                <strong>Seller listings will appear here</strong>
-                <p>When seller applications are approved and products are published, eligible listings will be shown here. Pending or rejected products are never displayed.</p>
-              </div>
-            </div>
           </div>
         </section>
 
@@ -1788,8 +1776,8 @@ try {
         { label: "Dashboard", href: "dashboard.html", icon: "⌂", active: true },
         { label: "Fund Wallet", href: "wallet.html", icon: "＋" },
         { label: "My Purchases", href: "purchases.html", icon: "▤" },
+        { label: "Virtual Numbers", href: "virtual-numbers.html", icon: "▣" },
         { label: "Transactions", href: "transactions.html", icon: "↔" },
-        { label: "Sell on DelightVendorEdit", href: "sell.html", icon: "◇" },
         { label: "Refer & Earn", href: "refer-and-earn.html", icon: "↗" },
         { label: "Notifications", href: "notifications.html?v=ef8c9aa", icon: '<svg class="nav-bell" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg>' },
         { label: "My Profile", href: "profile.html", icon: "◉" },
@@ -2206,7 +2194,6 @@ async function start() {
 
           await Promise.all([
             loadWallet(user.id),
-            loadApprovedListings(),
             loadWebsiteReviews()
           ]);
         } catch (error) {
