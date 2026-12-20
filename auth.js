@@ -23,7 +23,7 @@ const showMessage = (message, kind = "info") => {
 };
 const go = (page) => { window.location.replace(page); };
 const currentPath = window.location.pathname;
-const onAuthPage = /\/(login|signup|forgot-password)\.html$/.test(currentPath) || currentPath.endsWith("/");
+const onAuthPage = /\/(login|register|signup|forgot-password)\.html$/.test(currentPath) || currentPath.endsWith("/");
 
 async function guardPage() {
   // The admin dashboard has its own single session/role check in admin.js.
@@ -55,7 +55,7 @@ if (window.location.pathname.endsWith("/welcome.html")) {
   const title = document.querySelector("[data-welcome-title]");
   const copy = document.querySelector("[data-welcome-copy]");
   const status = document.querySelector("[data-welcome-status]");
-  if (title) title.textContent = isNew ? `Welcome to BojexSim${name ? ", " + name.split(/\s+/)[0] : ""}!` : `Welcome back${name ? ", " + name.split(/\s+/)[0] : ""}!`;
+  if (title) title.textContent = isNew ? `Welcome to FREDDNUM${name ? ", " + name.split(/\s+/)[0] : ""}!` : `Welcome back${name ? ", " + name.split(/\s+/)[0] : ""}!`;
   if (copy) copy.textContent = isNew ? "Your account is ready. Your verification journey starts here." : "You're signed in. Your numbers, messages and wallet are ready.";
   const next = params.get("next");
   const destination = next && /^[a-z0-9-]+\.html$/i.test(next) ? next : "dashboard.html";
@@ -314,7 +314,7 @@ if (signupForm) {
     if (data.session) {
       go("welcome.html?v=20261122-progress&mode=new");
     } else {
-      showMessage("Your account has been created. Please check your email (including Spam) and click the confirmation link to verify your address. You will then be taken to your BojexSim dashboard.", "success");
+      showMessage("Your account has been created. Please check your email (including Spam) and click the confirmation link to verify your address. You will then be taken to your FREDDNUM dashboard.", "success");
       button.disabled = false; button.textContent = "Create account";
     }
   });
@@ -372,7 +372,7 @@ if (!onAuthPage && !isAdminPage) {
       mark.innerHTML = '<svg viewBox="0 0 40 40" fill="none"><path d="M20 3.8 33 8.7v10.1c0 8.2-5.4 13.8-13 17.4C12.4 32.6 7 27 7 18.8V8.7L20 3.8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m13.5 20.3 4.3 4.2 8.7-9" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       const word = document.createElement("span");
       word.className = "app-brand-word";
-      word.textContent = "BojexSim";
+      word.textContent = "FREDDNUM";
       brand.append(mark, word);
     }
 
@@ -496,7 +496,7 @@ const dateNG = (value) => new Date(value).toLocaleString("en-NG", {
   dateStyle: "medium", timeStyle: "short"
 });
 const safeText = (value, fallback = "—") => value == null || value === "" ? fallback : String(value);
-const customerTransactionTitle = (value, fallback = "Wallet transaction") => { const raw = safeText(value, fallback).trim(); if (/sparkle\s*sms/i.test(raw)) { if (/refund|reversal/i.test(raw)) return "Virtual number refund"; if (/virtual/i.test(raw)) return "Virtual number purchase"; return "Virtual number transaction"; } return raw.replace(/\bdelajipay\b/ig, "BojexSim").replace(/\bbj\s*verify\b/ig, "BojexSim"); };
+const customerTransactionTitle = (value, fallback = "Wallet transaction") => { const raw = safeText(value, fallback).trim(); if (/sparkle\s*sms/i.test(raw)) { if (/refund|reversal/i.test(raw)) return "Virtual number refund"; if (/virtual/i.test(raw)) return "Virtual number purchase"; return "Virtual number transaction"; } return raw.replace(/\bdelajipay\b/ig, "FREDDNUM").replace(/\bbj\s*verify\b/ig, "FREDDNUM"); };
 
 async function loadTransactions() {
   const list = document.querySelector("[data-transactions-list]");
@@ -608,7 +608,7 @@ async function loadProfile() {
     if (avatar) avatar.textContent = initials.toUpperCase();
   };
   const currentName = profile?.full_name || user.user_metadata?.full_name || "";
-  if (heading) heading.textContent = currentName || "Your BojexSim account";
+  if (heading) heading.textContent = currentName || "Your FREDDNUM account";
   setAvatarInitials(currentName);
   const email = document.querySelector("[data-profile-email]");
   if (email) email.textContent = user.email || "—";
@@ -642,7 +642,7 @@ async function loadProfile() {
     document.querySelectorAll("#account-name,[data-account-name]").forEach((node) => { node.textContent = full_name; });
     const welcomeHeading = document.querySelector("[data-welcome-heading]");
     if (welcomeHeading) welcomeHeading.textContent = "Welcome back, " + full_name.split(/\s+/)[0] + ".";
-    showMessage("Your profile has been updated. Your name will appear across your BojexSim account.", "success");
+    showMessage("Your profile has been updated. Your name will appear across your FREDDNUM account.", "success");
     button.disabled = false; button.textContent = "Save profile details";
   });
 }
@@ -719,7 +719,7 @@ void Promise.all([
   loadTransactionDetails(),
   loadProfile(),
   loadNotifications()
-]).catch((error) => console.warn("BojexSim SMS page data could not be fully loaded:", error));
+]).catch((error) => console.warn("FREDDNUM SMS page data could not be fully loaded:", error));
 
 
 async function loadRecentActivity() {
