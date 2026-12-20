@@ -140,3 +140,7 @@ a:hover { color: var(--auth-green-bright); }
 html, body, body * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 html, body { overscroll-behavior: none; }
 body { overflow-x: hidden; }
+
+
+/* Password visibility controls */
+.password-field{position:relative;display:block;width:100%}.auth-form .password-field input:not([type=checkbox]){padding-right:52px}.password-toggle{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:0;border-radius:8px;background:transparent;color:#9db9a5;cursor:pointer}.password-toggle:focus-visible{outline:2px solid var(--auth-green);outline-offset:1px}.password-toggle svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.password-toggle.is-visible{color:var(--auth-green-bright)}
