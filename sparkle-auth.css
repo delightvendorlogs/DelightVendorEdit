@@ -138,7 +138,7 @@ a:hover { color: var(--auth-green-bright); }
 
 /* FREDDNUM auth pages: keep the viewport completely still on mobile. */
 html, body, body * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-html, body { overscroll-behavior: none; }
+html, body { overscroll-behavior-y: auto; }
 body { overflow-x: hidden; }
 
 
