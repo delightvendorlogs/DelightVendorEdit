@@ -848,3 +848,33 @@ body.bjverify-app{background:radial-gradient(ellipse at 10% 0%,#20b85a24,transpa
 body:not(.bjverify-site){background:#07140d!important;color:#effff3!important}body:not(.bjverify-site) .topbar{background:#091a10!important;border-color:#23452e!important}
 body:not(.bjverify-site) .panel,body:not(.bjverify-site) .admin-panel,body:not(.bjverify-site) .admin-stat{background:#102318!important;border-color:#28543a!important;color:#effff3!important}
 body:not(.bjverify-site) a{color:#75ed99}
+
+
+/* FREDDNUM shared emerald theme: keep customer, inbox and admin screens aligned with sign-in/register. */
+:root{--app-bg:#07140d;--app-panel:#102318;--app-panel2:#142d1d;--app-line:#28543a;--app-text:#effff3;--app-muted:#9db9a5;--app-blue:#75ed99;--app-cyan:#9affb3}
+body.bjverify-app,body:not(.bjverify-site){background:radial-gradient(ellipse at 10% 0%,rgba(37,154,75,.16),transparent 38%),var(--app-bg)!important;color:var(--app-text)!important;font-family:'DM Sans',system-ui,sans-serif}
+body.bjverify-app .app-header,body:not(.bjverify-site) .topbar{background:#0b1b11!important;border-color:#28543a!important;color:var(--app-text)!important}
+body.bjverify-app .app-brand em,body:not(.bjverify-site) .brand span:not(.admin-brand-shield){color:#75ed99!important}
+body.bjverify-app .app-brand-mark{background:linear-gradient(140deg,#16a34a,#9affb3)!important;color:#07140d!important;border-color:#356445!important;box-shadow:0 8px 24px rgba(22,163,74,.18)!important}
+body.bjverify-app .app-nav a{color:#b7d2bd!important}
+body.bjverify-app .app-nav a:hover,body.bjverify-app .app-nav a[aria-current=page]{background:#173b25!important;color:#9affb3!important}
+body.bjverify-app .app-panel,body.bjverify-app .provider-card,body.bjverify-app .app-service-card,body.bjverify-app .app-list-row,body.bjverify-app .app-country-result{background:linear-gradient(145deg,#12291a,#0d1b12)!important;border-color:#28543a!important;color:#effff3!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+body.bjverify-app .app-wallet{background:radial-gradient(circle at 85% 15%,rgba(117,237,153,.13),transparent 45%),linear-gradient(120deg,#174b2a,#102d1b)!important;border-color:#356445!important}
+body.bjverify-app .app-wallet-actions a,body.bjverify-app .app-button,body.bjverify-app .app-country-result button{background:linear-gradient(110deg,#16a34a,#9affb3)!important;color:#07140d!important;border:1px solid #16a34a!important}
+body.bjverify-app .app-wallet-actions a.secondary,body.bjverify-app .app-button.secondary{background:#173b25!important;color:#d9f5df!important;border-color:#356445!important}
+body.bjverify-app input,body.bjverify-app select,body.bjverify-app textarea{background:#091a10!important;border-color:#356445!important;color:#effff3!important}
+body.bjverify-app .app-note{background:#12301d!important;border-color:#356445!important;color:#c5e8ce!important}
+body.bjverify-app .app-footer{background:#07140d!important;border-color:#28543a!important;color:#9db9a5!important}
+body[data-admin-only]{color-scheme:dark!important;background:radial-gradient(ellipse at 10% 0%,rgba(37,154,75,.14),transparent 38%),#07140d!important;color:#effff3!important;font-family:'DM Sans',system-ui,sans-serif!important}
+body[data-admin-only] .topbar,body[data-admin-only] .app-header{background:#0b1b11!important;border-color:#28543a!important;color:#effff3!important;box-shadow:0 6px 22px rgba(0,0,0,.28)!important}
+body[data-admin-only] .admin-welcome,body[data-admin-only] .admin-stat,body[data-admin-only] .admin-panel,body[data-admin-only] .admin-card,body[data-admin-only] .admin-tool,body[data-admin-only] .panel{background:linear-gradient(145deg,#12291a,#0d1b12)!important;border:1px solid #28543a!important;color:#effff3!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+body[data-admin-only] h1,body[data-admin-only] h2,body[data-admin-only] h3,body[data-admin-only] .admin-panel-head strong{color:#d9f5df!important}
+body[data-admin-only] p,body[data-admin-only] small,body[data-admin-only] .muted{color:#9db9a5!important}
+body[data-admin-only] input,body[data-admin-only] select,body[data-admin-only] textarea{background:#091a10!important;border:1px solid #356445!important;color:#effff3!important}
+body[data-admin-only] button.primary,body[data-admin-only] .admin-button.primary,body[data-admin-only] .btn-primary{background:linear-gradient(110deg,#16a34a,#9affb3)!important;border-color:#16a34a!important;color:#07140d!important}
+body[data-admin-only] button:not(.primary),body[data-admin-only] .admin-button:not(.primary){background:#173b25!important;border-color:#356445!important;color:#d9f5df!important}
+body[data-admin-only] table th{background:#173b25!important;color:#bff2cb!important;border-color:#28543a!important}
+body[data-admin-only] table td{background:transparent!important;color:#e3f5e7!important;border-color:#244b32!important}
+body[data-admin-only] .pill,body[data-admin-only] .admin-state{background:#173b25!important;color:#c9f5d3!important;border-color:#356445!important}
+body[data-admin-only] .app-footer,body[data-admin-only] .admin-footer{background:#07140d!important;border-color:#28543a!important;color:#9db9a5!important}
+@media(prefers-reduced-motion:reduce){body.bjverify-app *,body[data-admin-only] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
