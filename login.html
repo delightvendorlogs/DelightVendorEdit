@@ -23,7 +23,7 @@
       <p class="auth-intro">Sign in to manage your numbers, check incoming messages and access your FREDDNUM account.</p>
       <form class="auth-form" id="login-form">
         <label for="login-email">Email address<input id="login-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
-        <label for="login-password">Password<input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></label>
+        <label for="login-password">Password<span class="password-field"><input id="login-password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
         <div class="auth-row"><a href="forgot-password.html">Forgot password?</a></div>
         <button class="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
       </form>
