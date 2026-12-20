@@ -18,13 +18,13 @@ body{background:radial-gradient(ellipse at 12% 0%,#211b0b 0%,#080808 43%);color:
 .info-card a{color:var(--gold);font-weight:750}.foot{margin-top:24px}
 @media(max-width:760px){.overview-grid{grid-template-columns:1fr 1fr}.balance-card{grid-column:1/-1}.metric-card{min-height:145px}.navlinks{gap:10px}}
 @media(max-width:480px){.nav,main{padding-left:15px;padding-right:15px}.card{padding:16px}.overview-grid{gap:9px}.metric-card{padding:14px}.actions .btn{flex:1}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.tab{min-width:0;padding:9px 5px;font-size:11px}.hero{padding-top:23px}}
-</style></head><!doctype html>
+</style><style>:root{color-scheme:dark;--bg:#07140d;--card:#102318;--gold:#75ed99;--gold2:#16a34a;--muted:#9db9a5;--line:#28543a;--green:#9affb3}body{background:radial-gradient(ellipse at 12% 0%,rgba(37,154,75,.16),#07140d 43%)!important;color:#effff3!important}a{color:#75ed99!important}.top{background:#0b1b11ed!important;border-color:#28543a!important}.card,.metric-card,.balance-card,.referral-link-card{background:linear-gradient(145deg,#12291a,#0d1b12)!important;border-color:#28543a!important;color:#effff3!important}.btn,.btn.primary{background:linear-gradient(135deg,#16a34a,#9affb3)!important;border-color:#16a34a!important;color:#07140d!important}.brand-mark{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,#16a34a,#9affb3);color:#07140d;font-weight:950;font-size:20px}.metric-icon{background:#173b25!important;color:#9affb3!important}input{background:#091a10!important;border-color:#356445!important;color:#effff3!important}</style></head><!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080808"><meta name="description" content="Share your DelightVendorEdit referral link and manage referral earnings.">
+<meta name="theme-color" content="#07140d"><meta name="description" content="Share your FREDDNUM referral link and manage referral earnings.">
 <link rel="icon" type="image/png" href="assets/dv-logo.png"><link rel="apple-touch-icon" href="assets/dv-logo.png">
-<title>Refer & Earn — DelightVendorEdit</title>
+<title>Refer & Earn — FREDDNUM</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{color-scheme:dark;--bg:#080808;--card:#111;--gold:#f0cf68;--gold2:#c49a24;--muted:#aaa69b;--line:#302b20;--green:#8ee5a7;--red:#ff9292}
@@ -42,9 +42,9 @@ body{background:radial-gradient(ellipse at 12% 0%,#211b0b 0%,#080808 43%);color:
 </style>
 </head>
 <body>
-<header class="top"><nav class="nav"><a class="brand" href="dashboard.html"><img src="assets/dv-logo.png" alt="DV logo"><span>DelightVendorEdit</span></a><div class="navlinks"><a href="dashboard.html">Dashboard</a><a href="wallet.html">Shopping Wallet</a><a href="transactions.html">Transactions</a></div></nav></header>
+<header class="top"><nav class="nav"><a class="brand" href="dashboard.html"><span class="brand-mark" aria-hidden="true">✓</span><span>FREDDNUM</span></a><div class="navlinks"><a href="dashboard.html">Dashboard</a><a href="wallet.html">Shopping Wallet</a><a href="transactions.html">Transactions</a></div></nav></header>
 <main>
-<section class="hero"><div class="eyebrow">SHARE · INVITE · EARN</div><h1>Refer & Earn</h1><p class="muted">Invite friends to DelightVendorEdit, share your personal link and earn rewards when eligible purchases are completed.</p></section>
+<section class="hero"><div class="eyebrow">SHARE · INVITE · EARN</div><h1>Refer & Earn</h1><p class="muted">Invite friends to FREDDNUM, share your personal link and earn rewards when eligible purchases are completed.</p></section>
 <div id="notice" class="notice" role="status" aria-live="polite"></div>
 <section class="grid overview-grid">
  <article class="card balance-card"><div class="label">AVAILABLE REFERRAL BALANCE</div><div class="balance" id="balance">Loading…</div><div class="hint" id="balanceHint">Your available referral earnings</div><div class="actions"><button class="btn primary" id="showWalletWithdraw">Withdraw to Wallet</button><button class="btn" id="showBankWithdraw">Withdraw to Bank</button></div></article>
@@ -60,7 +60,7 @@ body{background:radial-gradient(ellipse at 12% 0%,#211b0b 0%,#080808 43%);color:
 <section class="card hidden" id="tab-history"><div class="sectionhead"><h2>Withdrawal history</h2><button class="btn" id="refreshHistory">Refresh</button></div><div id="historyList" class="list"><div class="empty">Loading withdrawal history…</div></div></section>
 </main>
 <section class="card info-card"><div class="sectionhead"><h2>Need help?</h2></div><a href="referral-policy.html">How referral earnings work · Referral Policy ↗</a><p class="hint">For assistance with your referral account, visit <a href="faq.html">Help & Support</a>.</p></section>
-<footer class="foot"><img src="assets/dv-logo.png" alt="DV logo"> DelightVendorEdit · <a href="referral-policy.html">Referral Policy</a> · <a href="faq.html">Help</a></footer>
+<footer class="foot"><img src="assets/dv-logo.png" alt="DV logo"> FREDDNUM · <a href="referral-policy.html">Referral Policy</a> · <a href="faq.html">Help</a></footer>
 <nav class="mobile-bottom-nav" aria-label="Quick navigation">
         <a class="mobile-bottom-link" href="dashboard.html">
           <span class="mobile-bottom-icon" aria-hidden="true">⌂</span><span>Home</span>
@@ -100,7 +100,7 @@ $("showBankWithdraw").addEventListener("click",()=>{$("bankPanel").classList.rem
 document.querySelectorAll("[data-close-panel]").forEach(b=>b.addEventListener("click",()=>{$("walletPanel").classList.add("hidden");$("bankPanel").classList.add("hidden")}));
 $("copyLink").addEventListener("click",()=>copy($("refLink").value));
 $("copyCode").addEventListener("click",()=>copy($("refCode").value));
-$("shareLink").addEventListener("click",async()=>{const data={title:"Join DelightVendorEdit",text:"Join me on DelightVendorEdit using my referral link:",url:$("refLink").value};if(navigator.share){try{await navigator.share(data)}catch(e){if(e.name!=="AbortError")note("Sharing was not available. Copy your link instead.","error")}}else copy(data.text+" "+data.url)});
+$("shareLink").addEventListener("click",async()=>{const data={title:"Join FREDDNUM",text:"Join me on FREDDNUM using my referral link:",url:$("refLink").value};if(navigator.share){try{await navigator.share(data)}catch(e){if(e.name!=="AbortError")note("Sharing was not available. Copy your link instead.","error")}}else copy(data.text+" "+data.url)});
 function renderPeople(){ $("refCount").textContent=String(people.length); $("peopleList").innerHTML=people.length?people.map(p=>'<article class="item"><div class="itemtop"><strong>'+esc(p.display_name||"Member")+'</strong><span class="pill">Joined '+esc(p.joined_at?new Date(p.joined_at).toLocaleDateString():"—")+'</span></div><div class="hint">Referral registered successfully</div></article>').join(""):'<div class="empty">No referrals yet. Share your link or code to invite someone.</div>';}
 function renderEarnings(){ $("referralEarningsTotal").textContent=money(rewards.reduce((sum,r)=>sum+Number(r.reward_amount||0),0)); $("earningsList").innerHTML=rewards.length?rewards.map(r=>'<article class="item"><div class="itemtop"><strong>Referral credit</strong>'+statusPill(r.reward_status)+'</div><div class="price">'+money(r.reward_amount)+'</div><div class="hint">'+esc(r.created_at?new Date(r.created_at).toLocaleString():"—")+'</div></article>').join(""):'<div class="empty">Your referral earnings will appear here after an eligible purchase is completed.</div>';}
 function renderHistory(){ $("historyList").innerHTML=withdrawals.length?withdrawals.map(w=>'<article class="item"><div class="itemtop"><strong>'+(w.withdrawal_type==="wallet"?"Transfer to shopping wallet":"Bank withdrawal")+'</strong>'+statusPill(w.status)+'</div><div class="price">'+money(w.amount)+'</div><div class="hint">Requested '+esc(w.requested_at?new Date(w.requested_at).toLocaleString():"—")+(w.paid_at?" · Completed "+esc(new Date(w.paid_at).toLocaleString()):"")+'</div>'+(w.withdrawal_type==="bank"&&w.bank_name?'<div class="hint">'+esc(w.bank_name)+' · Account ending '+esc(String(w.account_number||"").slice(-4))+'</div>':"")+(w.admin_note?'<p class="hint">'+esc(w.admin_note)+'</p>':"")+'</article>').join(""):'<div class="empty">Your withdrawal history will appear here.</div>';}
