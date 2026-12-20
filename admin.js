@@ -19,7 +19,8 @@ let allSmsOrders = [];
 let dashboardEndpointAvailable = false;
 
 const { data: { session }, error: sessionError } = await supabase.auth.getSession();
-const isAdmin = String(session?.user?.app_metadata?.role || "").toLowerCase() === "admin";
+const { data: adminCheck } = session ? await supabase.rpc("frednum_is_admin") : { data: false };
+const isAdmin = adminCheck === true || String(session?.user?.app_metadata?.role || "").toLowerCase() === "admin";
 if (sessionError || !session) {
   window.location.replace("login.html?next=admin.html");
 } else if (!isAdmin) {
