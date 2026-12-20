@@ -271,6 +271,19 @@ if (profileEmailForm) {
   });
 }
 
+// Accessible show/hide controls for password fields on sign-in and registration.
+document.querySelectorAll("[data-password-toggle]").forEach((toggle) => {
+  toggle.addEventListener("click", () => {
+    const field = toggle.closest(".password-field")?.querySelector("input");
+    if (!field) return;
+    const reveal = field.type === "password";
+    field.type = reveal ? "text" : "password";
+    toggle.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+    toggle.setAttribute("aria-pressed", String(reveal));
+    toggle.classList.toggle("is-visible", reveal);
+  });
+});
+
 const loginForm = $("#login-form");
 if (loginForm) {
   loginForm.addEventListener("submit", async (event) => {
