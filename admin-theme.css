@@ -99,3 +99,17 @@ body[data-admin-only] table th{background:#173b25!important;color:#bff2cb!import
 body[data-admin-only] table td{background:transparent!important;color:#e3f5e7!important;border-color:#244b32!important}
 body[data-admin-only] .footer,body[data-admin-only] .admin-footer{background:#07140d!important;border-color:#28543a!important;color:#9db9a5!important}
 body[data-admin-only] .admin-brand-shield{color:#75ed99!important}
+
+
+/* FREDDNUM admin tools with their own component classes. */
+body[data-admin-only] .board-card,body[data-admin-only] .board-item,body[data-admin-only] .board-tabs,body[data-admin-only] .sms-admin-metrics article,body[data-admin-only] .sms-orders-table-wrap{background:#102318!important;border-color:#28543a!important;color:#effff3!important}
+body[data-admin-only] .board-tabs button{background:#173b25!important;border-color:#356445!important;color:#d9f5df!important}
+body[data-admin-only] .board-tabs button[aria-selected="true"]{background:linear-gradient(110deg,#16a34a,#1e6434)!important;border-color:#75ed99!important;color:#effff3!important}
+body[data-admin-only] .board-server,body[data-admin-only] .board-price{border-color:#28543a!important;color:#effff3!important}
+body[data-admin-only] .board-field,body[data-admin-only] .board-item small,body[data-admin-only] .board-help{color:#9db9a5!important}
+body[data-admin-only] .board-status{background:#173b25!important;color:#d9f5df!important}
+body[data-admin-only] .board-status.on{background:#123d2a!important;color:#9affb3!important}
+body[data-admin-only] .board-status.off{background:#48232d!important;color:#ffc0c8!important}
+body[data-admin-only] .board-message{background:#12301d!important;border-color:#356445!important;color:#c5e8ce!important}
+body[data-admin-only] .sms-orders-table th{background:#173b25!important;color:#bff2cb!important;border-color:#28543a!important}
+body[data-admin-only] .sms-orders-table td{background:transparent!important;color:#e3f5e7!important;border-color:#244b32!important}
