@@ -299,7 +299,8 @@ if (loginForm) {
       return;
     }
     const next = new URLSearchParams(window.location.search).get("next");
-    go("welcome.html?v=20261122-progress&mode=back&next=" + encodeURIComponent(next && /^[a-z0-9-]+\.html$/i.test(next) ? next : "dashboard.html"));
+    const safeNext = next && /^[a-z0-9-]+\.html$/i.test(next) && !/^(login|register|signup|forgot-password|welcome)\.html$/i.test(next) ? next : "dashboard.html";
+    go(safeNext);
   });
 }
 
@@ -321,7 +322,7 @@ if (signupForm) {
       email, password,
       options: {
         data: { full_name, phone, ...(referralCode ? { referral_code: referralCode } : {}) },
-        emailRedirectTo: new URL("welcome.html?mode=new", window.location.href).href
+        emailRedirectTo: new URL("dashboard.html", window.location.href).href
       }
     });
     if (error) {
@@ -330,7 +331,7 @@ if (signupForm) {
       return;
     }
     if (data.session) {
-      go("welcome.html?v=20261122-progress&mode=new");
+      go("dashboard.html");
     } else {
       showMessage("Your account has been created. Please check your email (including Spam) and click the confirmation link to verify your address. You will then be taken to your FREDDNUM dashboard.", "success");
       button.disabled = false; button.textContent = "Create account";
