@@ -135,3 +135,8 @@ a:hover { color: var(--auth-green-bright); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
 }
+
+/* FREDDNUM auth pages: keep the viewport completely still on mobile. */
+html, body, body * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html, body { overscroll-behavior: none; }
+body { overflow-x: hidden; }
