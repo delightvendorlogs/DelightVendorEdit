@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091326"><title>Refer and earn · BojexSim</title>
+<link rel="stylesheet" href="styles.css?v=bojexsim-global-v10"><link rel="stylesheet" href="sparkle-app.css?v=bojexsim-menu-fix-v14">
+<style>
+.referral-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.referral-stat{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff;min-width:0}
+.referral-stat small{display:block;color:var(--muted);font-size:11px}
+.referral-stat strong{display:block;font-size:22px;margin-top:7px;overflow-wrap:anywhere;color:#173b5c!important}
+.referral-link-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.referral-link-row input{flex:1;min-width:190px}
+.referral-actions{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.referral-actions button,.referral-actions a{font:inherit}
+.referral-columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.referral-list{display:grid;gap:9px}
+.referral-item{border:1px solid var(--line);border-radius:11px;padding:12px}
+.referral-item strong{display:block}
+.referral-item small{color:var(--muted)}
+.referral-form{display:grid;gap:10px;margin-top:12px}
+.referral-form[hidden]{display:none}
+.referral-form label{display:grid;gap:5px}
+.referral-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.referral-tabs button[aria-pressed=true]{background:var(--brand);color:#fff}
+@media(max-width:650px){.referral-stats{grid-template-columns:1fr 1fr}.referral-columns{grid-template-columns:1fr}.referral-stat strong{font-size:19px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.8 33 8.7v10.1c0 8.2-5.4 13.8-13 17.4C12.4 32.6 7 27 7 18.8V8.7L20 3.8Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m13.5 20.3 4.3 4.2 8.7-9" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-word">BojexSim</span></a>
+<nav class="app-nav" aria-label="Main navigation">
+<a href="dashboard.html"><span>Home</span></a><a href="wallet.html"><span>Wallet</span></a>
+<a href="transactions.html"><span>History</span></a><a href="profile.html"><span>Profile</span></a>
+<button class="signout-btn" type="button" data-signout>Sign out</button>
+</nav>
+</header>
+<main class="container">
+<a class="back" href="dashboard.html">← Back to dashboard</a>
+<div class="eyebrow">REFER & EARN</div><h1>Invite friends to BojexSim</h1>
+<p class="muted">Share your personal referral link. Earn a percentage of eligible profit when a referred customer completes a qualifying service.</p>
+<div id="referral-message" class="notice" role="status" hidden></div>
+<section class="panel">
+<h2>Your personal referral link</h2>
+<p class="muted">Your referral code belongs to your account and stays the same if the website domain changes.</p>
+<div class="referral-link-row"><input id="referral-code" readonly aria-label="Your referral code" placeholder="Loading your code…"><button id="copy-code" class="btn secondary" type="button">Copy code</button></div>
+<div class="referral-link-row" style="margin-top:9px"><input id="referral-link" readonly aria-label="Your referral link" placeholder="Preparing your link…"><button id="copy-link" class="btn" type="button">Copy link</button></div>
+<div class="referral-actions"><button id="share-link" class="btn secondary" type="button">Share invitation</button></div>
+</section>
+<section class="referral-stats">
+<article class="referral-stat"><small>People referred</small><strong id="referral-count">—</strong></article>
+<article class="referral-stat"><small>Available referral balance</small><strong id="referral-balance">—</strong></article>
+<article class="referral-stat"><small>Total earned</small><strong id="referral-earned">—</strong></article>
+</section>
+<section class="panel">
+<h2>Withdraw referral earnings</h2>
+<p class="muted">Transfer available referral earnings into your BojexSim wallet or request a bank payout. Bank requests are reviewed by an administrator.</p>
+<div class="referral-actions"><button id="show-wallet-withdraw" class="btn" type="button">Withdraw to Wallet</button><button id="show-bank-withdraw" class="btn secondary" type="button">Bank Withdrawal</button></div>
+<form id="wallet-withdraw-form" class="referral-form" hidden>
+<label>Amount (₦)<input id="wallet-withdraw-amount" type="number" min="1" step="0.01" required placeholder="Enter amount"></label>
+<button class="btn" type="submit">Transfer to Wallet</button>
+</form>
+<form id="bank-withdraw-form" class="referral-form" hidden>
+<label>Amount (₦)<input id="bank-withdraw-amount" type="number" min="1" step="0.01" required placeholder="Enter amount"></label>
+<label>Bank name<input id="bank-name" required maxlength="80" placeholder="Your bank"></label>
+<label>Account name<input id="bank-account-name" required maxlength="100" placeholder="Name on account"></label>
+<label>Account number<input id="bank-account-number" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit account number"></label>
+<button class="btn" type="submit">Submit bank withdrawal</button>
+</form>
+</section>
+<div class="referral-tabs"><button type="button" class="btn secondary" data-ref-tab="people" aria-pressed="true">People referred</button><button type="button" class="btn secondary" data-ref-tab="earnings" aria-pressed="false">Earnings</button><button type="button" class="btn secondary" data-ref-tab="history" aria-pressed="false">Withdrawal history</button></div>
+<section class="panel" id="referral-tab-people"><h2>People you referred</h2><div id="referral-people" class="referral-list"><div class="empty">Loading referrals…</div></div></section>
+<section class="panel" id="referral-tab-earnings" hidden><h2>Referral earnings</h2><div id="referral-earnings" class="referral-list"><div class="empty">Loading earnings…</div></div></section>
+<section class="panel" id="referral-tab-history" hidden><h2>Withdrawal history</h2><div id="referral-history" class="referral-list"><div class="empty">Loading withdrawals…</div></div></section>
+</main>
+<footer class="app-footer"><a href="terms.html">Terms and Conditions</a><a href="privacy.html">Privacy Policy</a><a href="support.html">Help & Support</a><a href="dashboard.html">Dashboard</a></footer>
+<script type="module" src="auth.js?v=bojexsim-menu-fix-v14"></script><script type="module" src="referrals.js"></script>
+</body></html>
