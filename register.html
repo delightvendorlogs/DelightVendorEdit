@@ -25,7 +25,7 @@
         <label for="signup-name">Full name<input id="signup-name" name="full_name" autocomplete="name" placeholder="Your full name" required></label>
         <label for="signup-email">Email address<input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <label for="signup-phone">Phone number<input id="signup-phone" name="phone" type="tel" autocomplete="tel" placeholder="08012345678" required></label>
-        <label for="signup-password">Create password<input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <label for="signup-password">Create password<span class="password-field"><input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required><button class="password-toggle" type="button" data-password-toggle aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
         <label class="auth-consent"><input type="checkbox" required><span>I agree to the <a href="terms.html">Terms</a> and acknowledge the <a href="privacy.html">Privacy Policy</a>.</span></label>
         <button class="auth-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
       </form>
