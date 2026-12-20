@@ -102,3 +102,39 @@ body.bjverify-app{background:radial-gradient(ellipse at 10% 0%,#20b85a24,transpa
 body:not(.bjverify-site){background:#07140d!important;color:#effff3!important}body:not(.bjverify-site) .topbar{background:#091a10!important;border-color:#23452e!important}
 body:not(.bjverify-site) .panel,body:not(.bjverify-site) .admin-panel,body:not(.bjverify-site) .admin-stat{background:#102318!important;border-color:#28543a!important;color:#effff3!important}
 body:not(.bjverify-site) a{color:#75ed99}
+
+
+/* FREDDNUM authentication — aligned with the landing page */
+:root{color-scheme:dark;--bg:#07140d;--panel:#102318;--line:#28543a;--text:#effff3;--muted:#9db9a5}
+html{background:#07140d!important}
+body{min-height:100svh;padding:28px 16px!important;background:radial-gradient(ellipse at 12% 0%,#20b85a25,transparent 42%),radial-gradient(ellipse at 95% 100%,#39d36b12,transparent 36%),#07140d!important;color:#effff3!important}
+.auth-layout{width:min(100%,460px)!important}
+.auth-top{margin:0 2px 18px!important}
+.auth-brand{color:#effff3!important;gap:10px}
+.auth-brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(140deg,#16a34a,#9affb3)!important;border:1px solid #6de995!important;color:#06130a!important;box-shadow:0 8px 24px #16a34a30!important}
+.auth-brand-mark svg{filter:none!important}
+.auth-brand-name{color:#effff3!important;font-size:19px!important;letter-spacing:-.5px!important}
+.auth-back{color:#9db9a5!important}
+.auth-back:hover,.auth-footer a:hover{color:#9affb3!important}
+.auth-card{padding:clamp(23px,5vw,34px)!important;border:1px solid #28543a!important;border-radius:20px!important;background:linear-gradient(150deg,#12291b,#0b1b11)!important;color:#effff3!important;box-shadow:0 24px 70px #0008!important}
+.auth-card:before{display:block!important;border-color:#9affb31a!important;box-shadow:0 0 0 25px #9affb309,0 0 0 50px #9affb305!important}
+.auth-icon{width:44px;height:44px;margin-bottom:17px!important;border:1px solid #367c4c!important;border-radius:13px!important;background:#173b25!important;color:#9affb3!important}
+.auth-eyebrow{color:#75ed99!important}
+.auth-card h1{color:#effff3!important;font-size:clamp(26px,6vw,31px)!important;letter-spacing:-1.1px!important}
+.auth-intro{color:#9db9a5!important;font-size:12px!important;line-height:1.7!important}
+.auth-form>label:not(.auth-consent){color:#d9f5df!important;font-size:11px!important;gap:7px!important;margin-bottom:15px!important}
+.auth-form input:not([type=checkbox]){height:48px!important;padding:0 14px!important;border:1px solid #356445!important;border-radius:10px!important;background:#091a10!important;color:#effff3!important;font-size:13px!important}
+.auth-form input:not([type=checkbox])::placeholder{color:#779982!important}
+.auth-form input:not([type=checkbox]):focus{border-color:#39d36b!important;box-shadow:0 0 0 3px #39d36b20!important}
+.auth-form input:-webkit-autofill{-webkit-text-fill-color:#effff3!important;box-shadow:0 0 0 1000px #091a10 inset!important}
+.auth-row a,.auth-switch a,.auth-consent a{color:#9affb3!important}
+.auth-submit{min-height:49px!important;border-radius:10px!important;background:linear-gradient(110deg,#16a34a,#9affb3)!important;color:#06130a!important;box-shadow:0 9px 24px #16a34a30!important;font-size:12px!important}
+.auth-submit:hover{filter:brightness(1.06)!important}
+.auth-consent{color:#a9c8b1!important}
+.auth-consent input[type=checkbox]{accent-color:#39d36b!important}
+.auth-switch{color:#9db9a5!important}
+.auth-footer{border-color:#28543a!important;color:#9db9a5!important}
+.auth-footer a{color:#a9c8b1!important}
+.notice{border-color:#39784c!important;background:#14351f!important;color:#dfffe6!important}
+.notice[data-kind=error]{border-color:#a65c66!important;background:#42232d!important;color:#ffdce1!important}
+@media(max-width:520px){body{padding:18px 12px!important}.auth-top{margin-bottom:14px!important}.auth-card{border-radius:17px!important}.auth-brand-mark{width:39px;height:39px}}
