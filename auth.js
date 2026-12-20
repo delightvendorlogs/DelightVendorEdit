@@ -23,13 +23,12 @@ const showMessage = (message, kind = "info") => {
   // Do not trigger smooth scrolling or move the form under the mobile keyboard.
 };
 const go = (page) => { window.location.replace(page); };
-const currentPath = window.location.pathname;
-const normalizedPath = currentPath.replace(/\\/+$/, "").toLowerCase();
-const authFile = normalizedPath.split("/").pop() || "";
-// GitHub Pages may serve the project under a repository subfolder. Match the
-// final page filename rather than relying on a root-level URL.
-const onAuthPage = ["login.html", "register.html", "signup.html", "forgot-password.html"].includes(authFile)
-  || normalizedPath === "";
+const currentPath = window.location.pathname || "/";
+// Support both the .html filenames and the clean routes used by the live domain
+// (for example /login and /register). Query strings do not affect pathname.
+const normalizedPath = currentPath.replace(/\/+$/, "").toLowerCase();
+const authRoute = (normalizedPath.split("/").pop() || "").replace(/\.html$/, "");
+const onAuthPage = ["", "login", "register", "signup", "forgot-password"].includes(authRoute);
 
 async function guardPage() {
   // The admin dashboard has its own single session/role check in admin.js.
