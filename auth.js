@@ -506,9 +506,9 @@ async function loadTransactions() {
   list.textContent = "Loading your transactions…";
   const [ledgerResult,fundingResult,smsResult,serviceResult] = await Promise.all([
     supabase.from("frednum_wallet_ledger").select("id,entry_type,amount_kobo,reference,description,status,related_entry_id,metadata,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1000),
-    supabase.from("funding_transactions").select("id,amount_kobo,gateway,gateway_reference,status,credited_ledger_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(500),
+    supabase.from("frednum_funding_transactions").select("id,amount_kobo,gateway,gateway_reference,status,credited_ledger_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(500),
     supabase.from("frednum_orders").select("id,service_name,country_name,phone_number,customer_price_kobo,status,debit_ledger_id,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(500),
-    supabase.from("service_orders").select("id,service_code,amount_kobo,status,recipient,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(500)
+    supabase.from("frednum_service_orders").select("id,service_code,amount_kobo,status,recipient,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(500)
   ]);
   for(const result of [ledgerResult,fundingResult,smsResult,serviceResult]){
     if(result.error){list.className="empty";list.textContent="Your transactions could not be loaded. Please refresh and try again.";return;}
@@ -674,7 +674,7 @@ async function loadNotifications() {
   if (!list) return;
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return;
-  const { data: rows, error } = await supabase.from("notifications")
+  const { data: rows, error } = await supabase.from("frednum_notifications")
     .select("id,title,body,category,read_at,created_at")
     .eq("user_id", user.id).order("created_at", { ascending: false }).limit(50);
   list.replaceChildren();
@@ -704,7 +704,7 @@ async function loadNotifications() {
       button.type = "button"; button.className = "text-button"; button.textContent = "Mark as read";
       button.addEventListener("click", async () => {
         button.disabled = true;
-        const { error: updateError } = await supabase.from("notifications").update({ read_at: new Date().toISOString() }).eq("id", row.id).eq("user_id", user.id);
+        const { error: updateError } = await supabase.from("frednum_notifications").update({ read_at: new Date().toISOString() }).eq("id", row.id).eq("user_id", user.id);
         if (updateError) { button.disabled = false; showMessage("Could not update this notification.", "error"); return; }
         card.classList.remove("notification-unread"); button.remove();
       });
