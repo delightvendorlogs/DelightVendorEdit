@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102b3d"><title>Customer account · BojexSim Admin</title><link rel="stylesheet" href="styles.css?v=bojexsim-global-v10"><link rel="stylesheet" href="admin-theme.css?v=bojexsim-global-v10"><style>
+.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.detail-card{border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}.detail-card small{display:block;color:var(--muted)}.detail-card strong{display:block;font-size:21px;margin-top:7px;overflow-wrap:anywhere}.detail-section{margin-top:18px}.detail-section h2{margin-bottom:10px}.admin-table-wrap{overflow-x:auto}.admin-table{width:100%;border-collapse:collapse;min-width:680px}.admin-table th,.admin-table td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);font-size:12px;vertical-align:top}.admin-table th{color:var(--muted);font-size:10px;text-transform:uppercase}.detail-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail-meta div{padding:10px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.detail-meta small{display:block;color:var(--muted);margin-bottom:4px}.detail-empty{padding:18px;color:var(--muted)}@media(max-width:650px){.detail-grid{grid-template-columns:1fr 1fr}.detail-meta{grid-template-columns:1fr}}
+</style></head>
+<body data-admin-only="true"><header class="topbar"><a class="brand" href="admin.html"><span class="admin-brand-shield" aria-hidden="true"><svg viewBox="0 0 40 40" width="26" height="26"><path d="M20 3.8 33 8.7v10.1c0 8.2-5.4 13.8-13 17.4C12.4 32.6 7 27 7 18.8V8.7L20 3.8Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m13.5 20.3 4.3 4.2 8.7-9" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BojexSim <span>ADMIN</span></a><button class="signout-btn" type="button" data-signout>Sign out</button></header>
+<main class="container"><a class="back" href="admin-customers.html">← Back to customers</a><div class="eyebrow">CUSTOMER ACCOUNT</div><h1 id="customer-title">Loading customer…</h1><p class="muted" id="customer-subtitle">Review this customer's wallet, transactions and purchases.</p><div id="admin-page-message" class="notice" role="status" hidden></div>
+<section class="panel"><h2>Customer profile</h2><div class="detail-meta" id="customer-profile"><div>Loading profile…</div></div></section>
+<div class="detail-grid"><article class="detail-card"><small>Main wallet balance</small><strong id="main-balance">—</strong></article><article class="detail-card"><small>Wallet transactions</small><strong id="transaction-count">—</strong></article><article class="detail-card"><small>Purchases / orders</small><strong id="purchase-count">—</strong></article></div>
+<section class="panel detail-section"><h2>Main wallet</h2><p class="muted">Balance is calculated from posted wallet ledger entries (credits minus debits).</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Wallet ID</th><th>Currency</th><th>Created</th><th>Ledger balance</th></tr></thead><tbody id="wallet-body"><tr><td>Loading…</td></tr></tbody></table></div></section>
+<section class="panel detail-section">
+<h2>Customer account actions</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 18px"><button id="login-as-customer" class="btn secondary" type="button">Login as customer</button><button id="delete-customer" class="btn" type="button" style="background:#8b2635">Delete customer</button></div><p class="muted">Customer view opens in a separate tab, keeping your admin session active. Deleting disables sign-in and removes profile contact details; financial and order records remain for audit history.</p>
+<div class="detail-meta" style="align-items:start">
+<form id="admin-wallet-adjust-form" class="detail-section" style="display:grid;gap:10px">
+<strong>Credit or deduct wallet</strong>
+<label>Action<select id="wallet-adjust-direction"><option value="credit">Add money (credit)</option><option value="debit">Deduct money (debit)</option></select></label>
+<label>Amount (₦)<input id="wallet-adjust-amount" type="number" min="0.01" step="0.01" required placeholder="e.g. 500"></label>
+<label>Reason<input id="wallet-adjust-reason" type="text" maxlength="240" required placeholder="Reason for this adjustment"></label>
+<button class="btn" type="submit">Apply wallet adjustment</button>
+</form>
+<form id="admin-customer-notify-form" class="detail-section" style="display:grid;gap:10px">
+<strong>Send a notification to this customer</strong>
+<label>Title<input id="customer-notify-title" type="text" maxlength="140" required placeholder="Notification title"></label>
+<label>Message<textarea id="customer-notify-body" maxlength="1200" required placeholder="Write the message…"></textarea></label>
+<label>Category<select id="customer-notify-category"><option value="announcement">Announcement</option><option value="account">Account update</option><option value="support">Support</option><option value="promotion">Promotion</option></select></label>
+<button class="btn secondary" type="submit">Send notification</button>
+</form>
+</div>
+</section>
+<section class="panel detail-section"><h2>Customer transactions</h2><p class="muted">Wallet credits, debits, reversals and funding records.</p><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Type</th><th>Amount</th><th>Status</th><th>Reference / details</th><th>Date</th></tr></thead><tbody id="transactions-body"><tr><td>Loading…</td></tr></tbody></table></div></section>
+<section class="panel detail-section"><h2>Purchases and service orders</h2><div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Service</th><th>Amount paid</th><th>Status</th><th>Customer reference</th><th>Recipient / details</th><th>Date</th></tr></thead><tbody id="orders-body"><tr><td>Loading…</td></tr></tbody></table></div></section>
+</main><footer class="footer">BojexSim administration</footer>
+<script type="module" src="auth.js?v=bojexsim-global-v10"></script>
+<script type="module">
+import {createClient} from "https://esm.sh/@supabase/supabase-js@2.81.1";
+const supabase=createClient("https://riltbhhcgpjbeuunsdhr.supabase.co","sb_publishable_2TIVhHqai1uotuU9zA7W6Q_tsrnSwMH",{auth:{persistSession:true,autoRefreshToken:true}});
+const $=id=>document.getElementById(id), id=new URLSearchParams(location.search).get("id");
+const money=k=>new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(Number(k||0)/100);
+const date=v=>v?new Date(v).toLocaleString("en-NG",{dateStyle:"medium",timeStyle:"short"}):"—";
+const cell=(tr,v)=>{const td=document.createElement("td");td.textContent=v==null||v===""?"—":String(v);tr.append(td);return td;};
+const row=(body,values)=>{const tr=document.createElement("tr");values.forEach(v=>cell(tr,v));body.append(tr);};
+const empty=(body,n,message)=>{body.replaceChildren();const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=n;td.className="detail-empty";td.textContent=message;tr.append(td);body.append(tr);};
+function note(message){const n=$("admin-page-message");n.hidden=false;n.textContent=message;n.dataset.kind="error";}
+async function load(){
+ if(!id){note("Customer ID is missing from the page link.");return;}
+ const [p,w,l,f,o,sms]=await Promise.all([
+  supabase.from("frednum_profiles").select("id,full_name,phone,referral_code,referred_by,created_at,updated_at,deleted_at").eq("id",id).maybeSingle(),
+  supabase.from("wallets").select("id,user_id,currency,created_at").eq("user_id",id).order("created_at",{ascending:false}),
+  supabase.from("frednum_wallet_ledger").select("id,wallet_id,entry_type,amount_kobo,reference,description,status,related_entry_id,metadata,created_at").eq("user_id",id).order("created_at",{ascending:false}).limit(1000),
+  supabase.from("funding_transactions").select("id,amount_kobo,currency,gateway,gateway_reference,status,created_at").eq("user_id",id).order("created_at",{ascending:false}).limit(500),
+  supabase.from("service_orders").select("id,service_code,amount_kobo,currency,customer_reference,provider_reference,status,recipient,created_at,updated_at").eq("user_id",id).order("created_at",{ascending:false}).limit(500),
+  supabase.from("frednum_orders").select("id,country_iso,country_name,service_name,phone_number,customer_price_kobo,status,otp_code,sms_text,created_at").eq("user_id",id).order("created_at",{ascending:false}).limit(500)
+ ]);
+ for(const result of [p,w,l,f,o,sms])if(result.error)throw result.error;
+ if(!p.data){$("customer-title").textContent="Customer not found";note("No customer profile was found for this account.");return;}
+ const profile=p.data,ledger=l.data||[],funds=f.data||[],orders=o.data||[],smsOrders=sms.data||[];
+ $("customer-title").textContent=profile.full_name||"Unnamed customer";
+ $("customer-subtitle").textContent=profile.phone||"Customer account details";
+ const fields=[["Customer ID",profile.id],["Phone",profile.phone],["Referral code",profile.referral_code],["Referred by",profile.referred_by],["Joined",date(profile.created_at)],["Last profile update",date(profile.updated_at)],["Account status",profile.deleted_at?"Deleted / access disabled":"Active"]];
+ const meta=$("customer-profile");meta.replaceChildren();fields.forEach(([label,value])=>{const box=document.createElement("div"),small=document.createElement("small"),strong=document.createElement("strong");small.textContent=label;strong.textContent=value||"—";box.append(small,strong);meta.append(box);});
+ const posted=ledger.filter(x=>(x.status||"").toLowerCase()==="posted");
+ const ledgerById=new Map(ledger.map(x=>[x.id,x]));
+ const balanceOf=entries=>entries.reduce((sum,x)=>{
+  if(x.entry_type==="credit")return sum+Number(x.amount_kobo||0);
+  if(x.entry_type==="debit")return sum-Number(x.amount_kobo||0);
+  if(x.entry_type==="reversal"){const original=ledgerById.get(x.related_entry_id);return sum+(original?.entry_type==="debit"?1:original?.entry_type==="credit"?-1:0)*Number(x.amount_kobo||0);}
+  return sum;
+ },0);
+ const balance=balanceOf(posted);
+ $("main-balance").textContent=money(balance);$("transaction-count").textContent=String(ledger.length+funds.length);$("purchase-count").textContent=String(orders.length+smsOrders.length);
+ const walletBody=$("wallet-body");walletBody.replaceChildren();
+ if(!(w.data||[]).length)empty(walletBody,4,"No wallet account found.");
+ else (w.data||[]).forEach(wallet=>{const walletLedger=posted.filter(x=>x.wallet_id===wallet.id);const bal=balanceOf(walletLedger);row(walletBody,[wallet.id,wallet.currency||"NGN",date(wallet.created_at),money(bal)]);});
+ const txBody=$("transactions-body");txBody.replaceChildren();
+ const transactions=[...ledger.map(x=>({...x,type:"Wallet "+x.entry_type,detail:x.description||x.reference||x.id})),...funds.map(x=>({...x,type:"Wallet funding · "+(x.gateway||"gateway"),detail:x.gateway_reference||x.id}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+ if(!transactions.length)empty(txBody,5,"No wallet transactions found.");
+ else transactions.forEach(x=>row(txBody,[x.type,money(x.amount_kobo),x.status,x.detail,date(x.created_at)]));
+ const orderBody=$("orders-body");orderBody.replaceChildren();
+ if(!orders.length&&!smsOrders.length)empty(orderBody,6,"No purchases or service orders found.");
+ orders.forEach(x=>row(orderBody,[x.service_code,money(x.amount_kobo),x.status,x.customer_reference||x.provider_reference||x.id,typeof x.recipient==="object"?JSON.stringify(x.recipient):x.recipient,date(x.created_at)]));
+ smsOrders.forEach(x=>row(orderBody,[(x.service_name||"Virtual number")+" · "+(x.country_name||x.country_iso),money(x.customer_price_kobo),x.status,x.id,[x.phone_number||"Number pending",x.otp_code?"Code: "+x.otp_code:"",x.sms_text||""].filter(Boolean).join(" · "),date(x.created_at)]));
+}
+
+$("admin-wallet-adjust-form").addEventListener("submit",async event=>{
+ event.preventDefault();const form=event.currentTarget;const button=form.querySelector("button");
+ const amount=Number($("wallet-adjust-amount").value),reason=$("wallet-adjust-reason").value.trim(),direction=$("wallet-adjust-direction").value;
+ if(!Number.isFinite(amount)||amount<=0||Math.round(amount*100)!==amount*100){note("Enter a valid amount in naira.");return;}
+ button.disabled=true;button.textContent="Applying…";
+ try{const {data,error}=await supabase.rpc("admin_adjust_customer_wallet",{p_user_id:id,p_amount_kobo:Math.round(amount*100),p_direction:direction,p_reason:reason});if(error)throw error;if(!data?.ok)throw new Error("Wallet adjustment was not completed.");
+  const box=$("admin-page-message");box.hidden=false;box.dataset.kind="success";box.textContent=(direction==="credit"?"Wallet credited. ":"Wallet debited. ")+"New balance: "+money(data.balance_kobo);form.reset();await load();
+ }catch(error){note(error.message||"Could not adjust this wallet.");}
+ finally{button.disabled=false;button.textContent="Apply wallet adjustment";}
+});
+$("admin-customer-notify-form").addEventListener("submit",async event=>{
+ event.preventDefault();const form=event.currentTarget;const button=form.querySelector("button");button.disabled=true;button.textContent="Sending…";
+ try{const payload={user_id:id,title:$("customer-notify-title").value.trim(),body:$("customer-notify-body").value.trim(),category:$("customer-notify-category").value};
+  const {data,error}=await supabase.functions.invoke("admin-customer-actions",{body:{action:"send-notification",...payload}});if(error)throw error;if(!data?.success)throw new Error(data?.error||"Notification was not sent.");
+  const box=$("admin-page-message");box.hidden=false;box.dataset.kind="success";box.textContent="Notification sent to this customer.";form.reset();
+ }catch(error){note(error.message||"Could not send the customer notification.");}
+ finally{button.disabled=false;button.textContent="Send notification";}
+});
+
+$("login-as-customer").addEventListener("click",async()=>{
+ const tab=window.open("about:blank","_blank");
+ if(!tab){note("Allow pop-ups for this site so the customer account can open in a separate tab.");return;}
+ const button=$("login-as-customer");button.disabled=true;button.textContent="Preparing…";
+ try{const {data,error}=await supabase.functions.invoke("admin-customer-actions",{body:{action:"login-as-customer",user_id:id}});if(error)throw error;if(!data?.token_hash)throw new Error(data?.error||"Could not prepare the customer session.");
+  const url=new URL("admin-impersonate.html",location.href);url.searchParams.set("admin_view","1");url.searchParams.set("token_hash",data.token_hash);tab.location.href=url.toString();
+  const box=$("admin-page-message");box.hidden=false;box.dataset.kind="success";box.textContent="Opening the customer account in a separate tab.";
+ }catch(error){tab.close();note(error.message||"Could not open this customer account.");}
+ finally{button.disabled=false;button.textContent="Login as customer";}
+});
+$("delete-customer").addEventListener("click",async()=>{
+ if(!window.confirm("Delete this customer account? They will no longer be able to sign in. Their personal profile details will be anonymised, while wallet and order records are retained for financial audit history. This cannot be undone."))return;
+ const button=$("delete-customer");button.disabled=true;button.textContent="Deleting…";
+ try{const {data,error}=await supabase.functions.invoke("admin-customer-actions",{body:{action:"delete-customer",user_id:id}});if(error)throw error;if(!data?.deleted)throw new Error(data?.error||"The customer account was not deleted.");
+  const box=$("admin-page-message");box.hidden=false;box.dataset.kind="success";box.textContent="Customer access disabled and profile details anonymised. Financial records were retained.";
+  window.setTimeout(()=>location.href="admin-customers.html",1200);
+ }catch(error){note(error.message||"Could not delete this customer.");button.disabled=false;button.textContent="Delete customer";}
+});
+load().catch(error=>{console.error(error);note(error.message||"Unable to load this customer's account details. Check administrator permissions.");});
+</script><script type="module" src="admin-nav.js?v=bojexsim-admin-menu-v12"></script></body></html>
