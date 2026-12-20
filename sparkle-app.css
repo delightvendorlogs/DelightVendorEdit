@@ -898,3 +898,19 @@ body[data-admin-only] .admin-identity,body[data-admin-only] .admin-section-headi
 body[data-admin-only] .admin-section-heading h2{color:#e6ffeb!important}
 body[data-admin-only] .admin-welcome-mark{background:#173b25!important;border-color:#356445!important;color:#9affb3!important}
 body[data-admin-only] .admin-data-note{background:#12301d!important;border-color:#356445!important;color:#c5e8ce!important}
+
+
+/* Legacy FREDDNUM account pages use the shared emerald system too. */
+body:not(.bjverify-site):not([data-admin-only]){background:#07140d!important;color:#effff3!important}
+body:not(.bjverify-site):not([data-admin-only]) .topbar,body:not(.bjverify-site):not([data-admin-only]) header.top{background:#0b1b11!important;border-color:#28543a!important;color:#effff3!important}
+body:not(.bjverify-site):not([data-admin-only]) .panel,body:not(.bjverify-site):not([data-admin-only]) .card,body:not(.bjverify-site):not([data-admin-only]) .profile-section,body:not(.bjverify-site):not([data-admin-only]) .settings-stat{background:linear-gradient(145deg,#12291a,#0d1b12)!important;border:1px solid #28543a!important;color:#effff3!important;box-shadow:0 10px 28px rgba(0,0,0,.18)!important}
+body:not(.bjverify-site):not([data-admin-only]) h1,body:not(.bjverify-site):not([data-admin-only]) h2,body:not(.bjverify-site):not([data-admin-only]) h3,body:not(.bjverify-site):not([data-admin-only]) strong{color:#e6ffeb!important}
+body:not(.bjverify-site):not([data-admin-only]) p,body:not(.bjverify-site):not([data-admin-only]) small,body:not(.bjverify-site):not([data-admin-only]) .muted{color:#9db9a5!important}
+body:not(.bjverify-site):not([data-admin-only]) .eyebrow{color:#75ed99!important}
+body:not(.bjverify-site):not([data-admin-only]) .brand-mark{background:linear-gradient(140deg,#16a34a,#9affb3)!important;color:#07140d!important;border-color:#356445!important}
+body:not(.bjverify-site):not([data-admin-only]) .btn,body:not(.bjverify-site):not([data-admin-only]) button.primary{background:linear-gradient(110deg,#16a34a,#9affb3)!important;border:1px solid #16a34a!important;color:#07140d!important}
+body:not(.bjverify-site):not([data-admin-only]) .btn.secondary{background:#173b25!important;border:1px solid #356445!important;color:#d9f5df!important}
+body:not(.bjverify-site):not([data-admin-only]) input,body:not(.bjverify-site):not([data-admin-only]) select,body:not(.bjverify-site):not([data-admin-only]) textarea{background:#091a10!important;border:1px solid #356445!important;color:#effff3!important}
+body:not(.bjverify-site):not([data-admin-only]) .profile-avatar{background:#173b25!important;color:#9affb3!important}
+body:not(.bjverify-site):not([data-admin-only]) .profile-action{border-color:#28543a!important}
+body:not(.bjverify-site):not([data-admin-only]) .footer,body:not(.bjverify-site):not([data-admin-only]) .app-footer{background:#07140d!important;border-color:#28543a!important;color:#9db9a5!important}
